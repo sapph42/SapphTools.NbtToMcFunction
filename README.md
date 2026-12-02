@@ -4,16 +4,19 @@ Generate Minecraft Java function files from structure NBT in Notepad++. The conv
 
 ## Build and install on Windows
 
-Install Visual Studio with Desktop development with C++, CMake, and vcpkg. From the source directory in an x64 Developer PowerShell:
+Install Visual Studio with **Desktop development with C++** and its CMake tools. Open the cloned folder in Visual Studio, select an x64 configuration, and build the `MinecraftAnimationTools` target. CMake uses installed zlib when available and otherwise downloads a pinned release on the first configure and links it statically. The first download requires access to `zlib.net`.
+
+For a command-line build from an x64 Developer PowerShell:
 
 ```powershell
-& "$env:VCPKG_ROOT\vcpkg.exe" install zlib:x64-windows-static-md
-cmake -S . -B build -A x64 "-DCMAKE_TOOLCHAIN_FILE=$env:VCPKG_ROOT/scripts/buildsystems/vcpkg.cmake" "-DVCPKG_TARGET_TRIPLET=x64-windows-static-md"
+cmake -S . -B build -A x64
 cmake --build build --config Release
 ctest --test-dir build -C Release --output-on-failure
 ```
 
-Set `VCPKG_ROOT` to the directory containing `vcpkg.exe` before running those commands. Copy `build\Release\MinecraftAnimationTools.dll` to `<Notepad++ install directory>\plugins\MinecraftAnimationTools\` and restart 64-bit Notepad++.
+Copy the Release `MinecraftAnimationTools.dll` to `<Notepad++ install directory>\plugins\MinecraftAnimationTools\` and restart 64-bit Notepad++. For the command-line build above, the DLL is in `build\Release\`.
+
+If Visual Studio still shows the previous zlib configuration error after pulling the update, use **Delete Cache and Reconfigure** on the CMake project. For offline builds, provide an installed zlib or point `FETCHCONTENT_SOURCE_DIR_ZLIB` at the extracted zlib 1.4 release.
 
 ## Generate a function
 
